@@ -2,45 +2,46 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>Admin Panel</title>
+<title>ADMIN PANEL</title>
 
 <style>
 body{
   font-family: Arial;
   direction: rtl;
-  background:#111;
+  background:#0f0f0f;
   color:white;
   padding:20px;
 }
 
 .box{
-  max-width:700px;
+  max-width:800px;
   margin:auto;
 }
 
 .card{
-  background:#222;
-  padding:10px;
+  background:#1a1a1a;
+  padding:15px;
   margin:10px 0;
-  border-radius:8px;
+  border-radius:10px;
+  border:1px solid orange;
 }
 
 input, button{
   width:100%;
-  padding:10px;
+  padding:12px;
   margin:5px 0;
+  border:none;
+  border-radius:8px;
 }
 
 button{
   background:orange;
-  border:none;
   cursor:pointer;
 }
 
-.footer{
+h2{
   text-align:center;
-  margin-top:30px;
-  opacity:0.7;
+  color:orange;
 }
 </style>
 </head>
@@ -57,11 +58,9 @@ button{
   <button onclick="login()">دخول</button>
 </div>
 
-<button onclick="load()" style="display:none" id="loadBtn">عرض الردود</button>
+<button id="loadBtn" style="display:none" onclick="load()">عرض الردود</button>
 
 <div id="out"></div>
-
-<div class="footer">by aws qasem abu zaitoon</div>
 
 </div>
 
@@ -82,45 +81,42 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// بيانات الدخول
+// admin login
 const ADMIN_USER = "admin";
 const ADMIN_PASS = "admin";
 
 window.login = function(){
 
-  let user = document.getElementById("user").value;
-  let pass = document.getElementById("pass").value;
+  let u = document.getElementById("user").value;
+  let p = document.getElementById("pass").value;
 
-  if(user === ADMIN_USER && pass === ADMIN_PASS){
-
-    document.getElementById("loginBox").style.display = "none";
-    document.getElementById("loadBtn").style.display = "block";
-
-    alert("تم تسجيل الدخول ✔");
-
+  if(u === ADMIN_USER && p === ADMIN_PASS){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("loadBtn").style.display="block";
+    alert("تم الدخول ✔");
   } else {
-    alert("بيانات خاطئة ❌");
+    alert("خطأ في البيانات ❌");
   }
 }
 
 window.load = async function(){
 
   let out = document.getElementById("out");
-  out.innerHTML = "";
+  out.innerHTML="";
 
   let docs = await getDocs(collection(db,"forms"));
 
   docs.forEach(d=>{
-    let data = d.data();
+    let x = d.data();
 
     out.innerHTML += `
       <div class="card">
-        <b>النوع:</b> ${data.type}<br>
-        <b>المدرسة:</b> ${data.school}<br>
-        <b>س1:</b> ${data.q1}<br>
-        <b>س2:</b> ${data.q2}<br>
-        <b>س3:</b> ${data.q3}<br>
-        <b>اقتراح:</b> ${data.suggestions}
+        <b>النوع:</b> ${x.type}<br>
+        <b>المدرسة:</b> ${x.school}<br>
+        <b>رضا 1:</b> ${x.q1}<br>
+        <b>رضا 2:</b> ${x.q2}<br>
+        <b>رضا 3:</b> ${x.q3}<br>
+        <b>اقتراح:</b> ${x.suggestions}
       </div>
     `;
   });
