@@ -10,34 +10,45 @@ body{
   direction: rtl;
   background:#0f0f0f;
   color:white;
-  padding:20px;
+  padding:15px;
 }
 
 .box{
-  max-width:600px;
+  max-width:650px;
   margin:auto;
-  background:#1c1c1c;
+  background:#1a1a1a;
   padding:20px;
-  border-radius:10px;
+  border-radius:15px;
+  box-shadow:0 0 15px orange;
 }
 
-input, select, textarea, button{
+h2,h3{
+  text-align:center;
+  color:orange;
+}
+
+input, select, textarea{
   width:100%;
-  padding:10px;
+  padding:12px;
   margin:8px 0;
   border:none;
-  border-radius:5px;
+  border-radius:8px;
 }
 
 button{
+  width:100%;
+  padding:14px;
   background:orange;
+  border:none;
+  border-radius:10px;
   cursor:pointer;
+  font-size:16px;
 }
 
-.footer{
+.top{
   text-align:center;
-  margin-top:20px;
-  opacity:0.7;
+  margin-bottom:15px;
+  color:#ffb84d;
 }
 </style>
 </head>
@@ -45,6 +56,10 @@ button{
 <body>
 
 <div class="box">
+
+<div class="top">
+المديرية: لواءي الطيبة والوسطية
+</div>
 
 <h2>استبيان ملتقى الطلاب البرلماني</h2>
 
@@ -58,16 +73,16 @@ button{
 
 <label>رضا أولياء الأمور</label>
 <select id="q1">
-  <option>عادي جداً</option>
-  <option>عادي</option>
+  <option>عالي جداً</option>
+  <option>عالي</option>
   <option>متوسط</option>
   <option>ضعيف</option>
 </select>
 
 <label>رضا الطلبة</label>
 <select id="q2">
-  <option>عادي جداً</option>
-  <option>عادي</option>
+  <option>عالي جداً</option>
+  <option>عالي</option>
   <option>متوسط</option>
   <option>ضعيف</option>
 </select>
@@ -80,13 +95,9 @@ button{
   <option>ضعيف</option>
 </select>
 
-<textarea id="suggestions" placeholder="الاقتراحات"></textarea>
+<textarea id="suggestions" placeholder="اقتراحات وتحسينات"></textarea>
 
-<button onclick="send()">إرسال</button>
-
-<div class="footer">
-by aws qasem abu zaitoon
-</div>
+<button onclick="send()">إرسال النموذج</button>
 
 </div>
 
@@ -124,9 +135,10 @@ window.send = async function(){
     return;
   }
 
-  await addDoc(collection(db,"forms"), data);
+  await addDoc(collection(db,"forms"),data);
 
-  alert("تم الإرسال بنجاح ✅");
+  alert("تم الإرسال بنجاح ✔");
+
 }
 </script>
 
