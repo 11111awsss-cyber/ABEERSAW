@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<style>
+body{
+  font-family: Arial;
+  direction: rtl;
+  background:#111;
+  color:white;
+  padding:20px;
+}
+
+.box{
+  max-width:700px;
+  margin:auto;
+}
+
+.card{
+  background:#222;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+}
+
+input, button{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+
+button{
+  background:orange;
+  border:none;
+  cursor:pointer;
+}
+
+.footer{
+  text-align:center;
+  margin-top:30px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>لوحة الإدارة</h2>
+
+<div id="loginBox">
+  <input id="user" placeholder="Username">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">دخول</button>
+</div>
+
+<button onclick="load()" style="display:none" id="loadBtn">عرض الردود</button>
+
+<div id="out"></div>
+
+<div class="footer">by aws qasem abu zaitoon</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBpUdLhMoGbDsizA1vCRPYxJyqDSXQxT0w",
+  authDomain: "abeer21.firebaseapp.com",
+  projectId: "abeer21",
+  storageBucket: "abeer21.firebasestorage.app",
+  messagingSenderId: "386127568434",
+  appId: "1:386127568434:web:50a70f679b97675bb6262b"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// بيانات الدخول
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin";
+
+window.login = function(){
+
+  let user = document.getElementById("user").value;
+  let pass = document.getElementById("pass").value;
+
+  if(user === ADMIN_USER && pass === ADMIN_PASS){
+
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("loadBtn").style.display = "block";
+
+    alert("تم تسجيل الدخول ✔");
+
+  } else {
+    alert("بيانات خاطئة ❌");
+  }
+}
+
+window.load = async function(){
+
+  let out = document.getElementById("out");
+  out.innerHTML = "";
+
+  let docs = await getDocs(collection(db,"forms"));
+
+  docs.forEach(d=>{
+    let data = d.data();
+
+    out.innerHTML += `
+      <div class="card">
+        <b>النوع:</b> ${data.type}<br>
+        <b>المدرسة:</b> ${data.school}<br>
+        <b>س1:</b> ${data.q1}<br>
+        <b>س2:</b> ${data.q2}<br>
+        <b>س3:</b> ${data.q3}<br>
+        <b>اقتراح:</b> ${data.suggestions}
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>

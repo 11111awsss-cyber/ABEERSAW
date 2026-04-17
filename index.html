@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>استبيان ملتقى الطلاب</title>
+
+<style>
+body{
+  font-family: Arial;
+  direction: rtl;
+  background:#0f0f0f;
+  color:white;
+  padding:20px;
+}
+
+.box{
+  max-width:600px;
+  margin:auto;
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:10px;
+}
+
+input, select, textarea, button{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border:none;
+  border-radius:5px;
+}
+
+button{
+  background:orange;
+  cursor:pointer;
+}
+
+.footer{
+  text-align:center;
+  margin-top:20px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>استبيان ملتقى الطلاب البرلماني</h2>
+
+<select id="type">
+  <option>طالب</option>
+  <option>ولي أمر</option>
+  <option>معلم</option>
+</select>
+
+<input id="school" placeholder="اسم المدرسة">
+
+<label>رضا أولياء الأمور</label>
+<select id="q1">
+  <option>عادي جداً</option>
+  <option>عادي</option>
+  <option>متوسط</option>
+  <option>ضعيف</option>
+</select>
+
+<label>رضا الطلبة</label>
+<select id="q2">
+  <option>عادي جداً</option>
+  <option>عادي</option>
+  <option>متوسط</option>
+  <option>ضعيف</option>
+</select>
+
+<label>رضاك عن الملتقى</label>
+<select id="q3">
+  <option>عالي جداً</option>
+  <option>عالي</option>
+  <option>متوسط</option>
+  <option>ضعيف</option>
+</select>
+
+<textarea id="suggestions" placeholder="الاقتراحات"></textarea>
+
+<button onclick="send()">إرسال</button>
+
+<div class="footer">
+by aws qasem abu zaitoon
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBpUdLhMoGbDsizA1vCRPYxJyqDSXQxT0w",
+  authDomain: "abeer21.firebaseapp.com",
+  projectId: "abeer21",
+  storageBucket: "abeer21.firebasestorage.app",
+  messagingSenderId: "386127568434",
+  appId: "1:386127568434:web:50a70f679b97675bb6262b"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.send = async function(){
+
+  let data = {
+    type: document.getElementById("type").value,
+    school: document.getElementById("school").value,
+    q1: document.getElementById("q1").value,
+    q2: document.getElementById("q2").value,
+    q3: document.getElementById("q3").value,
+    suggestions: document.getElementById("suggestions").value,
+    time: new Date()
+  };
+
+  if(!data.school){
+    alert("اكتب اسم المدرسة");
+    return;
+  }
+
+  await addDoc(collection(db,"forms"), data);
+
+  alert("تم الإرسال بنجاح ✅");
+}
+</script>
+
+</body>
+</html>
